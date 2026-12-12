@@ -7,6 +7,9 @@ jest.mock('electron', () => ({
   session: {
     fromPartition: jest.fn(),
   },
+  shell: {
+    openExternal: jest.fn().mockResolvedValue(undefined),
+  },
   app: {
     getAppPath: jest.fn().mockReturnValue('/app'),
   },
@@ -95,5 +98,14 @@ describe('webviewHost - cache de partições', () => {
     expect(typeof webviewHost.clearTabCache).toBe('function');
     expect(typeof webviewHost.clearAllPartitions).toBe('function');
     expect(webviewHost.ACCEPT_LANGUAGE_PT_BR).toContain('pt-BR');
+  });
+
+  it('identifica links externos sem classificar o site da IA ou provedores de login como externos', () => {
+    const tab = { config: { url: 'https://chat.example.com', id: 'example' } };
+
+    expect(webviewHost.isExternalLink('https://forums.qhimm.com/topic', tab)).toBe(true);
+    expect(webviewHost.isExternalLink('https://chat.example.com/conversation', tab)).toBe(false);
+    expect(webviewHost.isExternalLink('https://accounts.google.com/login', tab)).toBe(false);
+    expect(webviewHost.isExternalLink('javascript:alert(1)', tab)).toBe(false);
   });
 });
