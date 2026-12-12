@@ -2,7 +2,7 @@
 // Hospeda cada IA em uma WebContentsView anexada à janela principal,
 // substituindo o uso do <webview>. Centraliza resiliência (retry/watchdog/recreate),
 // layout, find-in-page, troca/desconstrução de abas e permissões por sessão.
-const { WebContentsView, Menu, MenuItem, session, app } = require("electron");
+const { WebContentsView, Menu, MenuItem, session, app, shell } = require("electron");
 const path = require("path");
 const log = require("electron-log");
 const Channels = require("./ipc-channels");
@@ -110,10 +110,37 @@ function isTabSiteHost(hostname, tab) {
   return isTabSiteHostUrl(hostname, tab?.config?.url, tab?.config?.id);
 }
 
-function handleWindowOpen() {
+function openExternalUrl(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    shell.openExternal(parsed.href).catch((error) => {
+      log.warn("[links] Não foi possível abrir o link no navegador externo:", error);
+    });
+    return true;
+  } catch (_e) {
+    return false;
+  }
+}
+
+function isExternalLink(url, tab) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    return !isAuthProviderHost(parsed.hostname) && !isTabSiteHost(parsed.hostname, tab);
+  } catch (_e) {
+    return false;
+  }
+}
+
+function handleWindowOpen(tab) {
   return (details) => {
     if (!details || !details.url) return { action: "deny" };
     if (!win || win.isDestroyed()) return { action: "deny" };
+    if (isExternalLink(details.url, tab)) {
+      openExternalUrl(details.url);
+      return { action: "deny" };
+    }
     return {
       action: "allow",
       overrideBrowserWindowOptions: {
@@ -137,7 +164,7 @@ function trackPopup(tab, popupWin) {
   // Pop-ups aninhados (ex: Google aberto dentro do fluxo de verificação de telefone)
   const childWc = popupWin.webContents;
   if (childWc && !childWc.isDestroyed()) {
-    childWc.setWindowOpenHandler(handleWindowOpen());
+    childWc.setWindowOpenHandler(handleWindowOpen(tab));
     childWc.on("did-create-window", (_nestedWin) => trackPopup(tab, _nestedWin));
   }
   trackPopupAuthReload(tab, popupWin);
@@ -278,8 +305,12 @@ function attachListeners(tab, wc, config) {
 
   // Pop-ups de login: cria via action:"allow" (preserva opener e sessão da aba)
   // e rastreia a janela criada para tratar auth-reload e limpeza.
-  wc.setWindowOpenHandler(handleWindowOpen());
+  wc.setWindowOpenHandler(handleWindowOpen(tab));
   wc.on("did-create-window", (childWin) => trackPopup(tab, childWin));
+  wc.on("will-navigate", (event, details) => {
+    if (!details?.isMainFrame || !details.isUserInitiated) return;
+    if (isExternalLink(details.url, tab) && openExternalUrl(details.url)) event.preventDefault();
+  });
 
   wc.on("did-start-loading", () => {
     startWatchdog(tab);
@@ -564,4 +595,5 @@ module.exports = {
   clearTabCache,
   clearAllPartitions,
   setKeepTabsActive,
+  isExternalLink,
 };
