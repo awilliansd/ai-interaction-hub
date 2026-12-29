@@ -136,22 +136,35 @@
       <div class="sidebar-top" id="sidebar-top"></div>
 
       <div class="sidebar-bottom">
-        <button id="btn-add-tab" title="Adicionar aba personalizada">
+        <div class="sidebar-actions" id="sidebar-actions">
+          <button id="btn-sidebar-collapse" title="Recolher painel">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/>
+            </svg>
+          </button>
+          <button id="btn-add-tab" title="Adicionar aba personalizada">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </button>
+          <button id="btn-app-mode" class="text-icon" title="Modo atual: Pessoal. Clique para alternar para Desenvolvedor" aria-label="Modo atual: Pessoal. Clique para alternar para Desenvolvedor">
+            <span id="app-mode-indicator">P</span>
+          </button>
+          <button id="btn-clear-cache" title="Limpar Cache e Reiniciar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+              <path d="M19.36 2.72l1.42 1.42-1.42 1.42-1.42-1.42 1.42-1.42m-14.72 0l1.42 1.42-1.42 1.42-1.42-1.42 1.42-1.42M12 6c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8m0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6m0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+            </svg>
+          </button>
+          <button id="btn-settings" title="Configurações">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+              <path
+                d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97c0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1c0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z" />
+            </svg>
+          </button>
+        </div>
+        <button id="btn-sidebar-toggle" title="Expandir ações da sidebar">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
-            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
-          </svg>
-        </button>
-        <button id="btn-app-mode" class="text-icon" title="Modo atual: Pessoal. Clique para alternar para Desenvolvedor" aria-label="Modo atual: Pessoal. Clique para alternar para Desenvolvedor" style="margin-top: 10px;">          <span id="app-mode-indicator">P</span>
-        </button>
-        <button id="btn-clear-cache" title="Limpar Cache e Reiniciar" style="margin-bottom: 10px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
-            <path d="M19.36 2.72l1.42 1.42-1.42 1.42-1.42-1.42 1.42-1.42m-14.72 0l1.42 1.42-1.42 1.42-1.42-1.42 1.42-1.42M12 6c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8m0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6m0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
-          </svg>
-        </button>
-        <button id="btn-settings" title="Configurações">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-            <path
-              d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97c0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1c0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z" />
+            <path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/>
           </svg>
         </button>
       </div>

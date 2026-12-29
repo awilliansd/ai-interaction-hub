@@ -247,13 +247,48 @@ body {
 }
 
 .sidebar-bottom {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 8px;
 }
 
-#btn-app-mode {
-    margin-bottom: 10px;
+/* Ações da sidebar como flyout flutuante: ancorado acima do hambúrguer,
+   sobrepõe os ícones das abas quando a altura é curta (ex.: notebook de
+   resolução baixa); em monitor grande há espaço e nada é coberto.
+   Fade in/out no lugar de display:none para a transição ficar visível */
+.sidebar-actions {
+    position: absolute;
+    bottom: -10px; /* compensa o padding da #sidebar para encostar na borda inferior do app */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 8px;
+    background: #2a2a2a;
+    border: 1px solid #404040;
+    border-radius: 8px 8px 0 0;
+    border-bottom: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    z-index: 10;
+}
+
+#sidebar:not(.collapsed) .sidebar-actions {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Recolhido: hambúrguer abre o painel; expandido: some (o chevron recolhe) */
+#sidebar:not(.collapsed) #btn-sidebar-toggle {
+    display: none;
 }
 
 #sidebar button {
