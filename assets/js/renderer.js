@@ -16,6 +16,8 @@ let currentTabId = null;
 let minimizeToTray = FALLBACK_SETTINGS.minimizeToTray;
 let keepTabsActive = FALLBACK_SETTINGS.keepTabsActive;
 let appMode = FALLBACK_SETTINGS.appMode;
+// Estado somente de runtime: o painel de ações sempre abre recolhido (hambúrguer)
+let sidebarCollapsed = true;
 let settingsReady = false;
 let customTabs = [];
 let accounts = [];
@@ -653,12 +655,29 @@ function toggleAppMode() {
   setAppMode(selectedMode);
 }
 
+// --- Sidebar recolhida (estilo Ferdium): hambúrguer abre, chevron recolhe ---
+function applySidebarState() {
+  const sidebar = document.getElementById("sidebar");
+  if (!sidebar) return;
+  sidebar.classList.toggle("collapsed", sidebarCollapsed);
+  const toggle = document.getElementById("btn-sidebar-toggle");
+  if (toggle) {
+    toggle.title = "Expandir ações da sidebar";
+  }
+}
+
+function toggleSidebar() {
+  sidebarCollapsed = !sidebarCollapsed;
+  applySidebarState();
+}
+
 // --- Inicialização ---
 document.addEventListener("DOMContentLoaded", () => {
   buildSidebar();
   wireFindBar();
   initializeAboutInfo();
   applyAppMode();
+  applySidebarState();
 
   if (window.electronAPI?.settings?.onInit) {
     window.electronAPI.settings.onInit((settings) => initializeWithSettings(settings));
@@ -692,6 +711,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-clear-cache")?.addEventListener("click", clearAppCache);
   document.getElementById("btn-settings")?.addEventListener("click", showSettings);
   document.getElementById("btn-add-tab")?.addEventListener("click", () => openTabEditor());
+  document.getElementById("btn-sidebar-toggle")?.addEventListener("click", toggleSidebar);
+  document.getElementById("btn-sidebar-collapse")?.addEventListener("click", toggleSidebar);
 
   // Editor de aba customizada
   document.getElementById("tab-editor-save")?.addEventListener("click", saveCustomTab);
